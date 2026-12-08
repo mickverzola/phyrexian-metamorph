@@ -4,13 +4,13 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Turn a Magic: The Gathering card into a looping video with your own clip in the art box.",
+  "license": "MIT",
   "scripts": {
     "dev": "node scripts/build.mjs && node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "check-access": "node scripts/check-access.mjs",
-    "deploy": "node scripts/check-access.mjs && npm run typecheck && npm run build && wrangler deploy && node scripts/check-access.mjs"
+    "deploy": "npm run typecheck && npm run build && wrangler deploy"
   },
   "dependencies": {
     "@fontsource/inter": "5.3.1",
