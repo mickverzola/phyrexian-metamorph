@@ -1,0 +1,24 @@
+{
+  "name": "phyrexian-metamorph",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Turn a Magic: The Gathering card into a looping video with your own clip in the art box.",
+  "scripts": {
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check-access": "node scripts/check-access.mjs",
+    "deploy": "node scripts/check-access.mjs && npm run typecheck && npm run build && wrangler deploy && node scripts/check-access.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.1",
+    "@fontsource/space-grotesk": "5.3.1",
+    "mediabunny": "1.66.5"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "wrangler": "4.171.1"
+  }
+}
