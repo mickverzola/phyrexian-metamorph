@@ -1,0 +1,11 @@
+// Copy this file to wrangler.jsonc and fill in your own Cloudflare account and domain.
+// wrangler.jsonc is git-ignored, so your details stay out of the repo.
+{
+  "name": "phyrexian-metamorph",
+  "account_id": "your-cloudflare-account-id",
+  "compatibility_date": "2026-12-03",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "metamorph.example.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}
