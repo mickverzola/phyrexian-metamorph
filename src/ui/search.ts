@@ -19,7 +19,7 @@ export function searchScreen(): ScreenView {
   const input = h('input', {
     attrs: {
       id: 'card-search', type: 'search', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false',
-      enterkeyhint: 'search', placeholder: 'Ragavan, Lightning Bolt…', role: 'combobox',
+      enterkeyhint: 'search', placeholder: 'Enter card name…', role: 'combobox',
       'aria-autocomplete': 'list', 'aria-controls': 'card-suggestions', 'aria-expanded': 'false',
     },
   });

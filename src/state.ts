@@ -1,5 +1,5 @@
 import { artWindow, NO_NUDGES, type Nudges, type Rect } from './core/frame.ts';
-import type { ScryfallCard } from './core/fit.ts';
+import { cardWindow, type ScryfallCard } from './core/fit.ts';
 import type { LoopRange } from './core/loop.ts';
 import { CENTERED, type Placement } from './core/placement.ts';
 import type { Clip } from './render/clip.ts';
@@ -34,7 +34,7 @@ export const state = {
   printings: [] as ScryfallCard[],
   printingIndex: 0,
   scan: null as HTMLImageElement | null,
-  scanId: '',
+  scanCard: null as ScryfallCard | null,
   clip: null as Clip | null,
   videos: null as [HTMLVideoElement, HTMLVideoElement] | null,
   film: null as HTMLCanvasElement[] | null,
@@ -45,7 +45,7 @@ export const state = {
   error: '',
 };
 
-export const win = (): Rect => artWindow(state.options.nudges);
+export const win = (): Rect => artWindow(state.options.nudges, cardWindow(state.scanCard));
 export const currentPrinting = (): ScryfallCard | undefined => state.printings[state.printingIndex];
 
 let preview: LoopPreview | null = null;

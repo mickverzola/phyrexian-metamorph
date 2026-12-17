@@ -1,8 +1,9 @@
 import { go, type ScreenView } from '../app.ts';
 import { fitProblems, frontImages } from '../core/fit.ts';
 import { loadImage } from '../render/compose.ts';
-import { currentPrinting, refreshScene, state } from '../state.ts';
+import { currentPrinting, refreshScene, state, win } from '../state.ts';
 import { NO_NUDGES } from '../core/frame.ts';
+import { clampPlacement } from '../core/placement.ts';
 import { banner, brand, h, header, icon, spinner, warnIcon } from './dom.ts';
 
 export function printingScreen(): ScreenView {
@@ -51,14 +52,15 @@ export function printingScreen(): ScreenView {
     const c = currentPrinting();
     const png = c && frontImages(c)?.png;
     if (!c || !png) return;
-    if (state.scanId !== c.id) {
+    if (state.scanCard?.id !== c.id) {
       setNext(true);
       try {
         const scan = await loadImage(png);
         if (!el.isConnected || currentPrinting()?.id !== c.id) return;
         state.scan = scan;
-        state.scanId = c.id;
+        state.scanCard = c;
         state.options = { ...state.options, nudges: { ...NO_NUDGES } };
+        if (state.clip) state.placement = clampPlacement(state.placement, state.clip.size, win());
       } catch {
         setNext(false);
         errorBox.replaceChildren(banner("Couldn't load that card's scan from Scryfall. Check your connection and try again."));
